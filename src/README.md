@@ -25,10 +25,10 @@
 | `python src/run.py gate --baseline R1 --candidate R2` | CP3 | Chạy gate trên hai report có sẵn. Exit code: 0 PASS, 1 FAIL, 2 INCONCLUSIVE |
 | `python src/run.py ci --candidate PATH` | CP4, CP5 | Eval production + candidate rồi gate, **không** promote (GitHub Actions dùng lệnh này) |
 | `python src/run.py release --candidate PATH` | CP4, CP5 | Eval → gate → promote/chặn/tạm dừng → ghi audit |
-| `... release --candidate PATH --override emergency-promotion-v1 --reason "..." --ticket INC-...` | CP5 | Promote khẩn cấp dù gate không PASS (phải có lý do + ticket) |
+| `python src/run.py release --candidate PATH --override emergency-promotion-v1 --reason "<lý do>" --ticket INC-<số>` | CP5 | Promote khẩn cấp dù gate không PASS (phải có lý do + ticket) |
 | `python src/run.py make-fault` | CP5 | Sinh hotfix của đồng nghiệp: `release/bundles/v3-hotfix.yaml` |
 | `python src/run.py diff --a PATH --b PATH` | CP5 | So sánh hai bundle |
-| `python src/run.py rollback --to-version N --reason "..." --ticket INC-...` | CP5 | Dời nhãn production về version N |
+| `python src/run.py rollback --to-version N --reason "<lý do>" --ticket INC-<số>` | CP5 | Dời nhãn production về version N |
 | `python src/run.py drift` | Bonus B2 | PSI giữa bộ ticket của bạn và dữ liệu mùa cao điểm |
 
 Thêm `--no-trace` vào `eval`, `release`, `init`, `rollback` nếu muốn chạy nhanh mà không gửi lên Langfuse. Lần chạy dùng làm bằng chứng thì **bỏ** `--no-trace`.

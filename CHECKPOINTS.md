@@ -16,6 +16,7 @@ Làm theo thứ tự. CP0–CP5 là bắt buộc; B1, B2 là bonus.
   - Điền MSSV vào `student.yaml`. Bộ 20 ticket và lỗi ở CP5 được chọn theo mã này: **điền một lần, không đổi**.
   - Chạy `pytest -q`. Lúc này test fail vì bạn chưa làm TODO, như vậy là bình thường.
 - **Sản phẩm:** Không có. Chuyển sang CP1.
+- **Cần hiểu:** Vì sao bộ ticket và lỗi CP5 được chọn theo MSSV, và vì sao mock LLM cho kết quả cố định giúp coach chạy lại được report của bạn.
 - **Tự kiểm tra:** `python src/run.py status` in ra "Chưa có production" và không báo thiếu MSSV.
 
 ## CP1 — Khởi động: trace một agent Google ADK (`src/part1_adk_tracing.py`, TODO 2–7)
@@ -28,7 +29,7 @@ Làm theo thứ tự. CP0–CP5 là bắt buộc; B1, B2 là bonus.
   - Example 4 gắn score `user-feedback` = 1 (NUMERIC, comment "The answer was helpful.") vào đúng trace `adk-request`.
 - **Sản phẩm:** Ảnh trace Example 1 (thấy span tool), trace `hello-agent-request` (thấy tag + metadata), trace `research-pipeline` (span riêng từng agent + token) và trace `adk-request` (thấy score).
 - **Cần hiểu:** Vì sao Example 2 dùng `run_async()` chứ không dùng `run()` thì attributes mới đi vào span.
-- **Tự kiểm tra:** `python src/part1_adk_tracing.py` chạy hết, in `Scored trace_id: ...`. TODO nào chưa làm, script dừng và in `[TODO n] chưa hoàn thành`.
+- **Tự kiểm tra:** `python src/part1_adk_tracing.py` chạy hết, in `Scored trace_id: <mã trace>`. TODO nào chưa làm, script dừng và in `[TODO n] chưa hoàn thành`.
 
 ## CP2 — Release unit có digest + baseline (`src/lab/bundle.py`)
 
@@ -43,7 +44,7 @@ Làm theo thứ tự. CP0–CP5 là bắt buộc; B1, B2 là bonus.
 - **Cần hiểu:**
   - Trường nào nằm trong digest, trường nào không, và vì sao.
   - Vì sao không được sửa `v1.yaml` sau khi đã đăng ký: thử sửa rồi chạy `eval --label production` để xem điều gì xảy ra, sau đó hoàn tác.
-- **Tự kiểm tra:** `pytest -q -k digest` pass. `status` hiện `production -> v1 sha256:...`.
+- **Tự kiểm tra:** `pytest -q -k digest` pass. `status` hiện `production -> v1 sha256:<16 ký tự hex>`.
 
 ## CP3 — Eval gate (`src/lab/gate.py`)
 
@@ -85,9 +86,9 @@ Làm theo thứ tự. CP0–CP5 là bắt buộc; B1, B2 là bonus.
   2. Mở PR thêm `v3-hotfix.yaml` → ảnh check `eval-gate` **đỏ**. Không merge.
   3. `release --candidate release/bundles/v3-hotfix.yaml` → phải ra **BLOCKED**.
   4. **Tìm nguyên nhân gốc:** dùng `diff` với v2, report gate (check nào hỏng, bao nhiêu), và **ít nhất 2 trace** trên Langfuse (lọc theo version candidate) cho thấy biểu hiện lỗi.
-  5. Sales vẫn ép lên: chạy `release` với `--override emergency-promotion-v1 --reason "..." --ticket INC-...` (tự đặt mã ticket) → **OVERRIDE-PROMOTED**.
+  5. Sales vẫn ép lên: chạy `release` với `--override emergency-promotion-v1 --reason "<lý do>" --ticket INC-<số>` (tự đặt mã ticket) → **OVERRIDE-PROMOTED**.
   6. `eval --label production` để "quan sát production" sau override → thấy regression trên Langfuse.
-  7. `rollback --to-version <version của v2> --reason "..." --ticket INC-...` → production về v2.
+  7. `rollback --to-version <version của v2> --reason "<lý do>" --ticket INC-<số>` → production về v2.
 - **Sản phẩm:** Ảnh PR check đỏ; audit có đủ `blocked`, `override-promoted`, `rolled-back`; mục "Báo cáo sự cố" trong báo cáo (timeline, nguyên nhân gốc kèm bằng chứng, tác động, cách phòng ngừa).
 - **Cần hiểu:**
   - Nếu policy chỉ có ngưỡng tuyệt đối thì lỗi của bạn có bị bắt không?
@@ -99,10 +100,16 @@ Làm theo thứ tự. CP0–CP5 là bắt buộc; B1, B2 là bonus.
 
 ## B1 (Bonus) — Canary giữ nguyên bundle theo session (`src/lab/canary.py`)
 
+- **Mục tiêu:** Tăng tỉ lệ canary (5% → 25% → 50%) mà không ticket nào đang mở bị đổi bundle giữa chừng; khi abort, session mới về stable và session canary được drain có kiểm soát.
 - **Cần làm:** Cài `assign` và `abort` theo docstring. Viết thêm ít nhất 2 test của riêng bạn trong `tests/test_my_canary.py`.
+- **Sản phẩm:** `src/lab/canary.py` đã cài; `tests/test_my_canary.py`; mục B1 trong báo cáo.
 - **Cần hiểu:** Vì sao hash ổn định theo session_id vẫn chưa đủ nếu mỗi lượt lại đánh giá theo tỉ lệ hiện tại (slide §3).
+- **Tự kiểm tra:** `pytest -q tests/test_my_canary.py` pass; test của bạn phải fail nếu `assign` bốc thăm lại ở mỗi lượt.
 
 ## B2 (Bonus) — Drift đầu vào (`src/lab/drift.py`)
 
-- **Cần làm:** Cài `psi`. Chạy `python src/run.py drift` và `eval --label production --dataset peak`.
+- **Mục tiêu:** Phát hiện đầu vào mùa cao điểm khác dữ liệu thường, và biết drift ảnh hưởng thế nào tới metric dù bundle không đổi (slide §5).
+- **Cần làm:** Cài `psi`. Chạy `python src/run.py drift` và `python src/run.py eval --label production --dataset peak`.
+- **Sản phẩm:** Log lệnh `drift`; report `eval` trên dữ liệu peak; mục B2 trong báo cáo.
 - **Cần hiểu:** Drift có làm metric production đổi không, dù bundle không đổi? Bạn sẽ đặt cảnh báo thế nào để không báo động giả.
+- **Tự kiểm tra:** `psi(e, e)` bằng 0; lệnh `drift` in PSI và mức `stable`/`watch`/`drift`.

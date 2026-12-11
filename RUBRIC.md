@@ -1,6 +1,6 @@
 # Rubric · Day26 — Release gate cho LogiX-VN
 
-Điểm chính tối đa **100**. Bonus ghi riêng, tối đa **10**, không gộp vào bảng điểm chính.
+Điểm chính tối đa **100**. Bonus ghi riêng, tối đa **10**, không gộp vào bảng điểm chính. Bonus ở đây là điểm cộng cho **bài lab** (B1, B2), không phải điểm giơ tay, phát biểu hay pitching.
 
 Coach chấm theo hai phần:
 - **Tự động:** chạy test công khai + **test ẩn** trên code của bạn; **chạy lại** từng report trong `submission/reports/` bằng MSSV của bạn rồi đối chiếu số liệu; kiểm tra `audit_log.jsonl`, `registry.json` và các file không được sửa.
