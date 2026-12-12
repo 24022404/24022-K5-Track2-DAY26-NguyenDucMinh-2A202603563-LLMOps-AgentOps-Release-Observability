@@ -18,6 +18,15 @@
       "commit_message": "v2: them luat ro rang cho tung muc priority (P1/P2/P3), dieu kien escalate cu the va 1 vi du minh hoa, de sua priority_acc=0.55 va escalate_acc=0.55 do o v1 (results/eval-v1, CP2)",
       "created_at": "2026-12-12T10:31:51+00:00",
       "langfuse_version": 1
+    },
+    {
+      "version": 3,
+      "digest": "sha256:3b93df151d2dabbb",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Giảm chi phí output token theo yêu cầu tài chính",
+      "created_at": "2026-12-12T13:12:27+00:00",
+      "langfuse_version": 2
     }
   ],
   "labels": {
@@ -37,6 +46,20 @@
       "to": 2,
       "at": "2026-12-12T10:32:03+00:00",
       "reason": "promoted by gate (rel-fe9a0fe36b)"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T13:14:37+00:00",
+      "reason": "override emergency-promotion-v1: Sales yeu cau len gap trong toi, chap nhan rui ro tam thoi (INC-001)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T13:15:14+00:00",
+      "reason": "rollback: Hotfix gay loi json_valid_rate=0, rollback ve v2 on dinh (INC-001)"
     }
   ]
 }
