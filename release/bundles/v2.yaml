@@ -1,5 +1,5 @@
 name: logix-ops-triage
-description: Trợ lý phân loại ticket vận hành LogiX-VN — v2.
+description: Trợ lý phân loại ticket vận hành LogiX-VN — v2 (CI verified).
 commit_message: >-
   v2: them luat ro rang cho tung muc priority (P1/P2/P3), dieu kien escalate cu
   the va 1 vi du minh hoa, de sua priority_acc=0.55 va escalate_acc=0.55 do o
