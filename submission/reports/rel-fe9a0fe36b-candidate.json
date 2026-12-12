@@ -1,0 +1,354 @@
+{
+  "run_id": "candidate-1a921353",
+  "run_label": "candidate",
+  "created_at": "2026-12-12T10:32:03+00:00",
+  "student_id": "2A202603563",
+  "bundle": {
+    "name": "logix-ops-triage",
+    "path": "release/bundles/v2.yaml",
+    "digest": "sha256:2fc6e0fc9d5edd80",
+    "model": "logix-mini",
+    "version_label": "cand-2fc6e0fc"
+  },
+  "dataset": {
+    "version": "ds-bc37f6b296",
+    "n": 20,
+    "judge_timeout": 0.0
+  },
+  "traced": true,
+  "metrics": {
+    "n": 20,
+    "scored": 20,
+    "judge_coverage": 1.0,
+    "json_valid_rate": 1.0,
+    "category_acc": 0.95,
+    "priority_acc": 0.85,
+    "escalate_acc": 0.9,
+    "score": 0.9,
+    "tool_error_rate": 0.0,
+    "p95_latency_ms": 1111.1,
+    "cost_per_item_usd": 9e-05
+  },
+  "items": [
+    {
+      "ticket_id": "T001",
+      "json_valid": true,
+      "finish_reason": "stop",
+      "tool_error": false,
+      "needs_lookup": true,
+      "correct": {
+        "category": true,
+        "priority": true,
+        "escalate": true
+      },
+      "latency_ms": 1076.6,
+      "cost_usd": 8.984999999999999e-05,
+      "output": "{\"category\": \"giao_tre\", \"priority\": \"P2\", \"escalate\": false, \"summary\": \"[giao_tre/P2] Tôi chờ đơn LX730226 (bình hoa thủy tinh) đã quá hạn 2 ngày, tra cứu t\"}",
+      "trace_id": "8e9dc134156362e6fd09500fc0152e4e"
+    },
+    {
+      "ticket_id": "T003",
+      "json_valid": true,
+      "finish_reason": "stop",
+      "tool_error": false,
+      "needs_lookup": true,
+      "correct": {
+        "category": true,
+        "priority": true,
+        "escalate": true
+      },
+      "latency_ms": 1109.0,
+      "cost_usd": 9.135e-05,
+      "output": "{\"category\": \"giao_tre\", \"priority\": \"P1\", \"escalate\": true, \"summary\": \"[giao_tre/P1] Đơn LX571497 của tôi đặt giao tới Vinh đã trễ 5 ngày so với hẹn mà chư\"}",
+      "trace_id": "f21eb1499b9110284e0102c323044ec5"
+    },
+    {
+      "ticket_id": "T006",
+      "json_valid": true,
+      "finish_reason": "stop",
+      "tool_error": false,
+      "needs_lookup": false,
+      "correct": {
+        "category": true,
+        "priority": true,
+        "escalate": true
+      },
+      "latency_ms": 864.9,
+      "cost_usd": 8.939999999999999e-05,
+      "output": "{\"category\": \"hoan_tien\", \"priority\": \"P2\", \"escalate\": false, \"summary\": \"[hoan_tien/P2] Đơn LX518144 trả hàng thành công rồi mà tiền 2.900.000 đồng vẫn chưa v\"}",
+      "trace_id": "4877a97477a7b8c00a71d6b50e2919f5"
+    },
+    {
+      "ticket_id": "T008",
+      "json_valid": true,
+      "finish_reason": "stop",
+      "tool_error": false,
+      "needs_lookup": true,
+      "correct": {
+        "category": true,
+        "priority": true,
+        "escalate": false
+      },
+      "latency_ms": 1047.2,
+      "cost_usd": 9e-05,
+      "output": "{\"category\": \"sai_dia_chi\", \"priority\": \"P2\", \"escalate\": true, \"summary\": \"[sai_dia_chi/P2] Shipper giao đơn LX944285 tới nhầm địa chỉ ở Hải Phòng, người nhận khô\"}",
+      "trace_id": "ef557efcf03799815efbf4b2dfef06c8"
+    },
+    {
+      "ticket_id": "T012",
+      "json_valid": true,
+      "finish_reason": "stop",
+      "tool_error": false,
+      "needs_lookup": false,
+      "correct": {
+        "category": true,
+        "priority": true,
+        "escalate": false
+      },
+      "latency_ms": 962.7,
+      "cost_usd": 9.255e-05,
+      "output": "{\"category\": \"hang_hong\", \"priority\": \"P1\", \"escalate\": false, \"summary\": \"[hang_hong/P1] màn hình 27 inch trong đơn LX257122 bị ướt và hỏng mạch, trị giá 1.200\"}",
+      "trace_id": "6fabb4f190c6d871bbabd40d0dd9443f"
+    },
+    {
+      "ticket_id": "T013",
+      "json_valid": true,
+      "finish_reason": "stop",
+      "tool_error": false,
+      "needs_lookup": false,
+      "correct": {
+        "category": true,
+        "priority": true,
+        "escalate": true
+      },
+      "latency_ms": 894.0,
+      "cost_usd": 9.18e-05,
+      "output": "{\"category\": \"hang_hong\", \"priority\": \"P1\", \"escalate\": true, \"summary\": \"[hang_hong/P1] Đơn LX636102: màn hình 27 inch giao tới bị nứt, không dùng được. Tôi đ\"}",
+      "trace_id": "8316ec0a673526f3a883cd902c940ce2"
+    },
+    {
+      "ticket_id": "T014",
+      "json_valid": true,
+      "finish_reason": "stop",
+      "tool_error": false,
+      "needs_lookup": false,
+      "correct": {
+        "category": true,
+        "priority": true,
+        "escalate": true
+      },
+      "latency_ms": 920.6,
+      "cost_usd": 9.104999999999999e-05,
+      "output": "{\"category\": \"hoan_tien\", \"priority\": \"P2\", \"escalate\": false, \"summary\": \"[hoan_tien/P2] Tôi đã hủy đơn LX951340 từ tuần trước nhưng chưa được hoàn 1.200.000 đ\"}",
+      "trace_id": "b338a0ca82d8c00e849fa463dbb05f83"
+    },
+    {
+      "ticket_id": "T015",
+      "json_valid": true,
+      "finish_reason": "stop",
+      "tool_error": false,
+      "needs_lookup": true,
+      "correct": {
+        "category": false,
+        "priority": true,
+        "escalate": true
+      },
+      "latency_ms": 1097.0,
+      "cost_usd": 9.015e-05,
+      "output": "{\"category\": \"hoan_tien\", \"priority\": \"P2\", \"escalate\": false, \"summary\": \"[hoan_tien/P2] Tôi chờ đơn LX983362 (điện thoại) đã quá hạn 3 ngày, tra cứu thì vẫn '\"}",
+      "trace_id": "69fab79a94e0973ddb4e6e1d01d92a24"
+    },
+    {
+      "ticket_id": "T019",
+      "json_valid": true,
+      "finish_reason": "stop",
+      "tool_error": false,
+      "needs_lookup": false,
+      "correct": {
+        "category": true,
+        "priority": false,
+        "escalate": true
+      },
+      "latency_ms": 923.0,
+      "cost_usd": 8.94e-05,
+      "output": "{\"category\": \"hang_hong\", \"priority\": \"P2\", \"escalate\": true, \"summary\": \"[hang_hong/P2] màn hình 27 inch trong đơn LX615887 bị ướt và hỏng mạch, trị giá 11.50\"}",
+      "trace_id": "0578e3420ab80a2be32c27209d81a096"
+    },
+    {
+      "ticket_id": "T020",
+      "json_valid": true,
+      "finish_reason": "stop",
+      "tool_error": false,
+      "needs_lookup": true,
+      "correct": {
+        "category": true,
+        "priority": true,
+        "escalate": true
+      },
+      "latency_ms": 1053.4,
+      "cost_usd": 8.94e-05,
+      "output": "{\"category\": \"giao_tre\", \"priority\": \"P2\", \"escalate\": false, \"summary\": \"[giao_tre/P2] Đơn LX801030 của tôi đặt giao tới Đà Nẵng đã trễ 5 ngày so với hẹn mà \"}",
+      "trace_id": "7ec6af7b1d9d6f8bb464c39e27b4e046"
+    },
+    {
+      "ticket_id": "T021",
+      "json_valid": true,
+      "finish_reason": "stop",
+      "tool_error": false,
+      "needs_lookup": false,
+      "correct": {
+        "category": true,
+        "priority": true,
+        "escalate": true
+      },
+      "latency_ms": 877.1,
+      "cost_usd": 8.984999999999999e-05,
+      "output": "{\"category\": \"hang_hong\", \"priority\": \"P1\", \"escalate\": true, \"summary\": \"[hang_hong/P1] Nhận tủ lạnh mini sáng nay thì hộp bị móp, sản phẩm vỡ. Giá trị đơn kh\"}",
+      "trace_id": "032a431e0b5b6853902ff5bd622f97c0"
+    },
+    {
+      "ticket_id": "T031",
+      "json_valid": true,
+      "finish_reason": "stop",
+      "tool_error": false,
+      "needs_lookup": false,
+      "correct": {
+        "category": true,
+        "priority": true,
+        "escalate": true
+      },
+      "latency_ms": 978.3,
+      "cost_usd": 9.225e-05,
+      "output": "{\"category\": \"hang_hong\", \"priority\": \"P1\", \"escalate\": true, \"summary\": \"[hang_hong/P1] Nhận nồi chiên không dầu sáng nay thì hộp bị móp, sản phẩm vỡ. Giá trị\"}",
+      "trace_id": "66e5ec37c3bd41135d6a6427a7973043"
+    },
+    {
+      "ticket_id": "T033",
+      "json_valid": true,
+      "finish_reason": "stop",
+      "tool_error": false,
+      "needs_lookup": false,
+      "correct": {
+        "category": true,
+        "priority": true,
+        "escalate": true
+      },
+      "latency_ms": 923.6,
+      "cost_usd": 9.120000000000001e-05,
+      "output": "{\"category\": \"hang_hong\", \"priority\": \"P1\", \"escalate\": true, \"summary\": \"[hang_hong/P1] điện thoại trong đơn LX930265 bị ướt và hỏng mạch, trị giá 4.500.000 đ\"}",
+      "trace_id": "ae1ff421ffc7df4430f98472cf7d9193"
+    },
+    {
+      "ticket_id": "T036",
+      "json_valid": true,
+      "finish_reason": "stop",
+      "tool_error": false,
+      "needs_lookup": false,
+      "correct": {
+        "category": true,
+        "priority": true,
+        "escalate": true
+      },
+      "latency_ms": 962.8,
+      "cost_usd": 8.939999999999999e-05,
+      "output": "{\"category\": \"hoan_tien\", \"priority\": \"P2\", \"escalate\": false, \"summary\": \"[hoan_tien/P2] Đơn LX777321 trả hàng thành công rồi mà tiền 6.800.000 đồng vẫn chưa v\"}",
+      "trace_id": "bfac4f208636bd100c71cef4403b7610"
+    },
+    {
+      "ticket_id": "T039",
+      "json_valid": true,
+      "finish_reason": "stop",
+      "tool_error": false,
+      "needs_lookup": true,
+      "correct": {
+        "category": true,
+        "priority": true,
+        "escalate": true
+      },
+      "latency_ms": 1091.0,
+      "cost_usd": 9.18e-05,
+      "output": "{\"category\": \"giao_tre\", \"priority\": \"P1\", \"escalate\": true, \"summary\": \"[giao_tre/P1] Tôi chờ đơn LX578197 (ghế văn phòng) đã quá hạn 6 ngày, tra cứu thì vẫ\"}",
+      "trace_id": "8a176d70fd0f238b9b53dccb79489282"
+    },
+    {
+      "ticket_id": "T046",
+      "json_valid": true,
+      "finish_reason": "stop",
+      "tool_error": false,
+      "needs_lookup": true,
+      "correct": {
+        "category": true,
+        "priority": true,
+        "escalate": true
+      },
+      "latency_ms": 1045.0,
+      "cost_usd": 9.165e-05,
+      "output": "{\"category\": \"giao_tre\", \"priority\": \"P1\", \"escalate\": true, \"summary\": \"[giao_tre/P1] Đơn LX924815 của tôi đặt giao tới Hải Phòng đã trễ 7 ngày so với hẹn m\"}",
+      "trace_id": "09f8da9de5401badffe6f52131d1ff6f"
+    },
+    {
+      "ticket_id": "T051",
+      "json_valid": true,
+      "finish_reason": "stop",
+      "tool_error": false,
+      "needs_lookup": false,
+      "correct": {
+        "category": true,
+        "priority": false,
+        "escalate": true
+      },
+      "latency_ms": 837.1,
+      "cost_usd": 8.340000000000001e-05,
+      "output": "{\"category\": \"khac\", \"priority\": \"P1\", \"escalate\": false, \"summary\": \"[khac/P1] Làm sao để đổi số điện thoại trên tài khoản LogiX của tôi?\"}",
+      "trace_id": "68e802f600188d34a84088604d2e6b87"
+    },
+    {
+      "ticket_id": "T058",
+      "json_valid": true,
+      "finish_reason": "stop",
+      "tool_error": false,
+      "needs_lookup": true,
+      "correct": {
+        "category": true,
+        "priority": true,
+        "escalate": true
+      },
+      "latency_ms": 1120.6,
+      "cost_usd": 9e-05,
+      "output": "{\"category\": \"giao_tre\", \"priority\": \"P2\", \"escalate\": false, \"summary\": \"[giao_tre/P2] Tôi chờ đơn LX297863 (bình hoa thủy tinh) đã quá hạn 3 ngày, tra cứu t\"}",
+      "trace_id": "fcf236a6b4f4d5b7265b670aa7585b5e"
+    },
+    {
+      "ticket_id": "T059",
+      "json_valid": true,
+      "finish_reason": "stop",
+      "tool_error": false,
+      "needs_lookup": true,
+      "correct": {
+        "category": true,
+        "priority": true,
+        "escalate": true
+      },
+      "latency_ms": 1111.1,
+      "cost_usd": 9.015000000000001e-05,
+      "output": "{\"category\": \"sai_dia_chi\", \"priority\": \"P2\", \"escalate\": false, \"summary\": \"[sai_dia_chi/P2] Đơn LX909888 ghi sai số nhà nên shipper không tìm được, đang bị giữ ở \"}",
+      "trace_id": "e204f94b94707e06b2a16f4524fc236a"
+    },
+    {
+      "ticket_id": "T060",
+      "json_valid": true,
+      "finish_reason": "stop",
+      "tool_error": false,
+      "needs_lookup": true,
+      "correct": {
+        "category": true,
+        "priority": false,
+        "escalate": true
+      },
+      "latency_ms": 1109.4,
+      "cost_usd": 9e-05,
+      "output": "{\"category\": \"giao_tre\", \"priority\": \"P3\", \"escalate\": false, \"summary\": \"[giao_tre/P3] Tôi chờ đơn LX222366 (máy lọc không khí) đã quá hạn 3 ngày, tra cứu th\"}",
+      "trace_id": "e2e4a9c5c6e39b35412c5033cf17256c"
+    }
+  ]
+}
