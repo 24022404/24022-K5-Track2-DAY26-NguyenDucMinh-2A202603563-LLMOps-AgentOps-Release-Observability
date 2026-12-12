@@ -1,0 +1,48 @@
+{
+  "release_id": "rel-4605edb365",
+  "baseline_run": "baseline-40d8f46a",
+  "candidate_run": "candidate-0ac51572",
+  "decision": "FAIL",
+  "policy_version": "gate-v1",
+  "checks": [
+    {
+      "name": "json_valid_rate",
+      "value": 0.0,
+      "op": ">=",
+      "threshold": 0.95,
+      "ok": false
+    },
+    {
+      "name": "tool_error_rate",
+      "value": 0.0,
+      "op": "<=",
+      "threshold": 0.05,
+      "ok": true
+    },
+    {
+      "name": "score_drop",
+      "value": 0.9,
+      "op": "<=",
+      "threshold": 0.02,
+      "ok": false
+    },
+    {
+      "name": "p95_latency_ratio",
+      "value": 0.8850688506885069,
+      "op": "<=",
+      "threshold": 1.3,
+      "ok": true
+    },
+    {
+      "name": "cost_ratio",
+      "value": 0.8666666666666666,
+      "op": "<=",
+      "threshold": 2.0,
+      "ok": true
+    }
+  ],
+  "reasons": [
+    "json_valid_rate khong dat: 0.0 >= 0.95",
+    "score_drop khong dat: 0.9 <= 0.02"
+  ]
+}

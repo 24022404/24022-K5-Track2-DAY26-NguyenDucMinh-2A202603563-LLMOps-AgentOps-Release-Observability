@@ -55,16 +55,23 @@
 
 ## 6. CP5 — Báo cáo sự cố hotfix
 
-> *(Chưa thực hiện tại thời điểm viết báo cáo này — sẽ cập nhật ngay sau khi chạy xong `make-fault` → PR → `release` → override → `rollback` trên máy, không điền số liệu giả định.)*
-
-- **Timeline:** TODO
-- **Thay đổi trong hotfix (`diff` với v2):** TODO
-- **Nguyên nhân gốc và chuỗi bằng chứng:** TODO
-- **Nếu policy chỉ có ngưỡng tuyệt đối, lỗi này có bị bắt không?:** TODO
-- **Override:** reason, ticket: TODO
-- **Rollback:** lệnh, thời gian, vì sao nhanh hơn rollback code: TODO
-- **Phòng ngừa:** TODO
-- Link PR có check `eval-gate` đỏ: TODO
+- **Timeline:**
+  - 23h — đồng nghiệp đẩy hotfix `v3-hotfix.yaml`, digest `sha256:3b93df151d2dabbb`, commit message "Giảm chi phí output token theo yêu cầu tài chính".
+  - Mở PR #7 (`incident/cp5-hotfix` → `main`) → check `eval-gate` chạy và **FAIL ngay sau 8s** → không merge. Bằng chứng: `submission/evidence/cp5/pr-eval-gate-red.png`.
+  - `release --candidate v3-hotfix.yaml` → `release rel-3c0c6e093f` → **BLOCKED** (gate tự chặn, production giữ nguyên v2).
+  - Sales vẫn ép lên → `release ... --override emergency-promotion-v1 --ticket INC-001` → `release rel-4605edb365` → **OVERRIDE-PROMOTED**, production chuyển sang v3.
+  - `eval --label production` ngay sau đó → quan sát thấy production (v3) tụt còn score 0%, json_valid_rate 0% — regression xảy ra thật trên production.
+  - `rollback --to-version 2 --ticket INC-001` → `release rel-5c246adc59` → **ROLLED-BACK**, production trở lại v2.
+- **Thay đổi trong hotfix (`diff` với v2):** chỉ đổi đúng 1 tham số hành vi: `max_tokens: 256 → 40` (phần còn lại của diff là format YAML của prompt/tools không đổi nội dung). Lý do nêu trong commit message là cắt giảm chi phí token output.
+- **Nguyên nhân gốc và chuỗi bằng chứng:**
+  - `max_tokens=40` quá nhỏ so với độ dài JSON output cần thiết (prompt yêu cầu trả về object có category/priority/escalate/summary) → model bị cắt ngang giữa chừng, output không phải JSON hợp lệ.
+  - Biểu hiện trong report: `json_valid_rate` rớt từ 100% (baseline v2) xuống **0%** (candidate v3); kéo theo `score` rớt từ 90.0% xuống **0.0%** ở cả 3 field (category/priority/escalate đều 0%) vì không parse được JSON để chấm.
+  - Check gate hỏng: `json_valid_rate 0.0000 >= 0.95` (FAIL) và `score_drop 0.9000 <= 0.02` (FAIL) — 2 trong 5 check của `gate-v1` thất bại, 3 check còn lại (tool_error_rate, p95_latency_ratio, cost_ratio) vẫn đạt vì bản thân latency/cost thậm chí giảm nhẹ (ít token sinh ra hơn).
+- **Nếu policy chỉ có ngưỡng tuyệt đối, lỗi này có bị bắt không?:** Có, vì cả hai check bắt lỗi (`json_valid_rate`, `score_drop`) đều dựa trên ngưỡng tuyệt đối sẵn có trong `policy.yaml` (`>= 0.95` và `<= 0.02`), không cần so sánh tương đối phức tạp. Lỗi lần này nghiêm trọng và rõ ràng (0% vs ngưỡng 95%) nên ngay cả gate đơn giản chỉ xét ngưỡng tuyệt đối cũng bắt được. Rủi ro của "chỉ dùng ngưỡng tuyệt đối" nằm ở các lỗi tinh vi hơn (ví dụ json_valid_rate chỉ giảm nhẹ 97%→90%) — lúc đó cần so sánh với baseline (`score_drop`) mới phát hiện được xu hướng xấu đi, ngưỡng tuyệt đối một mình có thể vẫn "qua" nếu đặt quá lỏng.
+- **Override:** `--override emergency-promotion-v1 --reason "Sales yeu cau len gap trong toi, chap nhan rui ro tam thoi" --ticket INC-001`. Override nên được kiểm soát bằng: (1) danh sách `allowed_overrides` cố định trong policy (không cho phép mã override tùy ý), (2) bắt buộc có `reason` và `ticket` không rỗng để truy vết trách nhiệm, (3) ghi đầy đủ vào audit log (ai, khi nào, vì sao) để review sau sự cố, (4) nên có thêm bước duyệt/thông báo cho người khác (ví dụ on-call) trước khi override thay vì một người tự quyết.
+- **Rollback:** `rollback --to-version 2 --reason "Hotfix gay loi json_valid_rate=0, rollback ve v2 on dinh" --ticket INC-001` → chạy xong ngay lập tức (chưa tới 1 giây thực thi lệnh, so với toàn bộ incident kéo dài vài phút). Rollback nhanh hơn rollback code vì chỉ là đổi nhãn `production` trỏ sang version đã có sẵn trong registry (version 2 vẫn còn nguyên, chưa từng bị xóa) — không cần build lại, không cần deploy lại container/artifact, không cần chờ pipeline CI/CD chạy lại từ đầu như rollback code thông thường.
+- **Phòng ngừa:** Thêm một check gate riêng cho "giới hạn tham số sinh" (ví dụ `max_tokens` không được thấp hơn một mức tối thiểu suy ra từ độ dài schema output kỳ vọng), hoặc yêu cầu mọi hotfix đổi tham số model phải chạy qua `eval --limit nhỏ` cục bộ trước khi mở PR, thay vì chỉ dựa vào CI phát hiện sau khi đã mở PR.
+- Link PR có check `eval-gate` đỏ: PR #7 (`incident/cp5-hotfix`), release repo cá nhân — ảnh `submission/evidence/cp5/pr-eval-gate-red.png`
 
 ## 7. Bonus (bỏ trống nếu không làm)
 
